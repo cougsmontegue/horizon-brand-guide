@@ -47,7 +47,37 @@ h1{letter-spacing:-.025em}.eyebrow,.program-pillars .label{color:#D42D27}.home .
 .program-quote span{display:block}
 .logo-spec img,.email-grid img,.image-frame.preserve-art img{transition:transform .7s cubic-bezier(.22,1,.36,1)}
 .logo-spec,.email-grid figure,.image-frame.preserve-art{overflow:visible}
-.logo-spec:hover img,.email-grid figure:hover img,.image-frame.preserve-art:hover img{transform:scale(1.04)}
-.image-frame.preserve-art.natural-art:hover img{transform:scale(1.04)!important}
+.logo-spec:hover img,.email-grid figure:hover img,.image-frame.preserve-art:hover img{transform:scale(1.08)}
+.image-frame.preserve-art.natural-art:hover img{transform:scale(1.08)!important}
 @media(max-width:600px){.rewarding-line{white-space:normal;font-size:inherit}.program-quote span{display:inline}}
 @media(prefers-reduced-motion:reduce){.logo-spec:hover img,.email-grid figure:hover img,.image-frame.preserve-art:hover img,.image-frame.preserve-art.natural-art:hover img{transform:none!important;transition:none!important}}
+
+/* Client edition: homepage full-bleed background, independent of content grid. */
+main.home{width:100%;max-width:none;padding-inline:0}
+.home .landing{width:100%;max-width:none;margin-inline:0;background-size:cover;background-position:center;max-height:575px}
+.home .directory{max-width:1440px;margin-inline:auto;padding-inline:min(4vw,57.6px)}
+
+/* Client edition: stationary image frames, consistent contained motion. */
+.image-frame,.logo-spec,.hover-art-frame,.email-enlarge{overflow:hidden;isolation:isolate;min-width:0}
+.hover-art-frame{display:block;width:100%;}
+.assetrow>.hover-art-frame{width:110px;flex:none;background:white}
+.assetrow>.hover-art-frame img{width:100%;}
+@media(max-width:500px){.assetrow>.hover-art-frame{width:65px}}
+.triptych>.hover-art-frame{height:100%;min-height:0}
+.image-frame>img,.logo-spec>img,.hover-art-frame>img,.email-enlarge>img{display:block;transform:scale(1);transform-origin:center;transition:transform .7s cubic-bezier(.22,1,.36,1)!important}
+.image-frame.preserve-art>img,.logo-spec>img,.hover-art-frame.protected>img,.email-enlarge>img{transform:scale(1)!important}
+@media(hover:hover) and (pointer:fine){
+.image-frame:hover>img,.hover-art-frame:hover>img{transform:scale(1.08)!important}
+.image-frame.preserve-art:hover>img,.logo-spec:hover>img,.hover-art-frame.protected:hover>img,.email-enlarge:hover>img{transform:scale(1.08)!important}
+}
+.email-grid figure:not(:hover) img{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){.image-frame>img,.logo-spec>img,.hover-art-frame>img,.email-enlarge>img{transition:none!important;transform:none!important}}
+
+/* Universal artwork rollover: full-size at rest, stationary clipped frame. */
+.image-frame,.logo-spec,.hover-art-frame,.email-enlarge{overflow:hidden!important;isolation:isolate;min-width:0}
+.image-frame>img,.logo-spec>img,.hover-art-frame>img,.email-enlarge>img{display:block;transform:scale(1)!important;transform-origin:center;transition:transform .7s cubic-bezier(.22,1,.36,1)!important;object-fit:cover!important}
+.logo-spec>img,.assetrow>.hover-art-frame>img{background:white}
+@media(hover:hover) and (pointer:fine){
+.image-frame:hover>img,.image-frame.preserve-art:hover>img,.image-frame.preserve-art.natural-art:hover>img,.logo-spec:hover>img,.hover-art-frame:hover>img,.hover-art-frame.protected:hover>img,.email-enlarge:hover>img{transform:scale(1.08)!important}
+}
+@media(prefers-reduced-motion:reduce){.image-frame>img,.image-frame:hover>img,.image-frame.preserve-art:hover>img,.image-frame.preserve-art.natural-art:hover>img,.logo-spec>img,.logo-spec:hover>img,.hover-art-frame>img,.hover-art-frame:hover>img,.hover-art-frame.protected:hover>img,.email-enlarge>img,.email-enlarge:hover>img{transform:none!important;transition:none!important}}
